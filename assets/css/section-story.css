@@ -44,6 +44,16 @@
   color: var(--ink-soft);
 }
 
+.invitation__line {
+  display: block;
+}
+
+@media (max-width: 390px) {
+  .invitation__body p.invitation__verse {
+    font-size: 0.9rem;
+  }
+}
+
 .invitation__signature {
   margin-top: clamp(24px, 3.6vw, 38px);
   font-family: var(--signature);

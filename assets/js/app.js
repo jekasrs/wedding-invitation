@@ -187,7 +187,14 @@
       '<div class="invitation__body">' +
       data.paragraphs
         .map(function (text, index) {
-          return '<p data-reveal style="--reveal-delay:' + (80 + index * 90) + 'ms">' + textHtml(text) + "</p>";
+          var isVerse = Array.isArray(text);
+          var body = isVerse
+            ? text.map(function (line) {
+                return '<span class="invitation__line">' + textHtml(line) + "</span>";
+              }).join("")
+            : textHtml(text);
+          return '<p' + (isVerse ? ' class="invitation__verse"' : "") +
+            ' data-reveal style="--reveal-delay:' + (80 + index * 90) + 'ms">' + body + "</p>";
         })
         .join("") +
       "</div>" +
@@ -318,6 +325,9 @@
       data.palette.map(swatch).join("") +
       "</ul>" +
       '<p class="visually-hidden" role="status" aria-live="polite" data-palette-hint></p>' +
+      (data.note
+        ? '<p class="dress__note" data-reveal>' + esc(data.note) + "</p>"
+        : "") +
       "</div>" +
       "</section>"
     );
@@ -411,7 +421,7 @@
     return (
       topbar() +
       '<main id="main">' +
-      hero() + invitation() + location() + program() +
+      hero() + invitation() + program() + location() +
       dressCode() + rsvp() +
       "</main>" +
       finale()
