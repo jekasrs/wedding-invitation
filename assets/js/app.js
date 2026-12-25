@@ -194,6 +194,15 @@
       '<p class="script invitation__signature" data-reveal style="--reveal-delay:120ms">' +
       esc(data.signature) +
       "</p>" +
+      (data.circles && data.circles.length
+        ? '<ul class="invitation__circles" data-reveal style="--reveal-delay:180ms">' +
+          data.circles.map(function (circle) {
+            return '<li class="invitation__circle">' +
+              picture(circle, { sizes: "(max-width: 900px) 140px, 184px", width: 400, height: 400 }) +
+              "</li>";
+          }).join("") +
+          "</ul>"
+        : "") +
       "</div>" +
       "</section>"
     );
@@ -230,39 +239,6 @@
       '<figcaption class="location__caption"><span>' + esc(data.photo.caption) +
       "</span></figcaption>" +
       "</figure>" +
-      "</div>" +
-      "</section>"
-    );
-  }
-
-  /* --- Welcome --------------------------------------------------------- */
-  function welcome() {
-    var data = S.welcome;
-    return (
-      '<section class="section welcome" id="welcome" data-theme="dark" aria-labelledby="welcome-title">' +
-      '<span class="welcome__ring" aria-hidden="true"></span>' +
-      '<div class="wrap welcome__grid">' +
-      '<div class="welcome__main">' +
-      eyebrow(data, { light: true }) +
-      '<h2 class="welcome__time" id="welcome-title" data-reveal="fade">' + esc(data.time) + "</h2>" +
-      '<p class="welcome__time-caption" data-reveal>' + esc(data.timeCaption) + "</p>" +
-      '<p class="welcome__caption" data-reveal>' + esc(data.caption) + "</p>" +
-      "</div>" +
-      '<div class="welcome__schedule">' +
-      '<p class="welcome__schedule-label">' + esc(data.scheduleLabel) + "</p>" +
-      '<ol class="welcome__moments">' +
-      data.moments
-        .map(function (moment, index) {
-          return (
-            '<li class="welcome__moment" data-reveal style="--reveal-delay:' + index * 70 + 'ms">' +
-            "<time>" + esc(moment.time) + "</time>" +
-            "<span>" + esc(moment.title) + "</span>" +
-            "</li>"
-          );
-        })
-        .join("") +
-      "</ol>" +
-      "</div>" +
       "</div>" +
       "</section>"
     );
@@ -357,7 +333,6 @@
       '<header class="rsvp__head">' +
       '<h2 class="rsvp__title" id="rsvp-title" data-reveal>' + esc(data.title) + "</h2>" +
       '<p class="rsvp__subtitle" data-reveal>' + esc(data.subtitle) + "</p>" +
-      '<p class="rsvp__deadline" data-reveal>' + esc(data.deadline) + "</p>" +
       "</header>" +
       '<div class="rsvp__frame" data-rsvp data-reveal="fade">' +
       '<div class="rsvp__embed">' +
@@ -436,7 +411,7 @@
     return (
       topbar() +
       '<main id="main">' +
-      hero() + invitation() + location() + welcome() + program() +
+      hero() + invitation() + location() + program() +
       dressCode() + rsvp() +
       "</main>" +
       finale()

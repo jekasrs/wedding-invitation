@@ -50,18 +50,6 @@
   color: var(--ink-soft);
 }
 
-.rsvp__deadline {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: clamp(22px, 3vw, 30px);
-  font-size: 0.62rem;
-  font-weight: 400;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--indigo);
-}
-
 .rsvp__frame {
   position: relative;
   max-width: 780px;

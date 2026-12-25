@@ -46,6 +46,40 @@
 
 .invitation__signature {
   margin-top: clamp(24px, 3.6vw, 38px);
+  font-family: var(--signature);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.15rem, 5.4vw, 4.3rem);
+  line-height: 1.35;
+  letter-spacing: 0.005em;
+  color: var(--indigo);
+  text-wrap: balance;
+}
+
+.invitation__circles {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 26px);
+  margin: clamp(26px, 3.6vw, 38px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.invitation__circle {
+  width: clamp(140px, 14vw, 184px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--paper-soft);
+}
+
+.invitation__circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.9) contrast(0.98) brightness(1.02);
 }
 
 .invitation__sprig {
@@ -57,7 +91,33 @@
 }
 
 @media (max-width: 1100px) {
-  .invitation__sprig {
+  .invitation__circles {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 26px);
+  margin: clamp(26px, 3.6vw, 38px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.invitation__circle {
+  width: clamp(140px, 14vw, 184px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--paper-soft);
+}
+
+.invitation__circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.9) contrast(0.98) brightness(1.02);
+}
+
+.invitation__sprig {
     display: none;
   }
 }

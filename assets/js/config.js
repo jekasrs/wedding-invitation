@@ -54,6 +54,13 @@ window.WEDDING = {
       "Будем счастливы видеть вас на нашей свадьбе — 10 февраля 2027 года в Санкт-Петербурге.",
     ],
     signature: "с любовью, Евгений и Анна",
+    circles: [
+      {
+        src: "assets/img/circle-2.jpg",
+        webp: "assets/img/circle-2.webp",
+        alt: "Евгений и Анна на зимней прогулке",
+      },
+    ],
   },
 
   /* --- Место ---------------------------------------------------------- */
@@ -73,23 +80,6 @@ window.WEDDING = {
       alt: "Банкетный зал с хрустальными люстрами в Александровском парке",
       caption: "Александровский парк, банкетный зал",
     },
-  },
-
-  /* --- Welcome -------------------------------------------------------- */
-  welcome: {
-    eyebrow: "Welcome",
-    time: "14:00",
-    timeCaption: "начало праздника",
-    scheduleLabel: "Как пройдёт день",
-    caption:
-      "Встречаемся, обнимаемся, знакомимся и начинаем праздновать.",
-    moments: [
-      { time: "11:30", title: "Встречаемся в ЗАГСе" },
-      { time: "12:30", title: "Трансфер гостей" },
-      { time: "14:00", title: "Welcome" },
-      { time: "15:00", title: "Праздничный ужин" },
-      { time: "22:00", title: "Завершение банкета" },
-    ],
   },
 
   /* --- Программа ------------------------------------------------------ */
@@ -113,7 +103,7 @@ window.WEDDING = {
       {
         time: "14:00",
         title: "Welcome",
-        description: "Обнимаемся, знакомимся и начинаем праздновать.",
+        description: "Знакомимся и начинаем праздновать.",
         icon: "sparkles",
       },
       {
@@ -151,7 +141,6 @@ window.WEDDING = {
     formTitle: "Анкета гостя — подтверждение присутствия",
     title: "Пожалуйста, подтвердите своё присутствие",
     subtitle: "Нам важно знать, сможете ли вы разделить с нами этот день.",
-    deadline: "Пожалуйста, ответьте до 15 января 2027 года",
     form: {
       // Яндекс Форма: код встраивания из задания
       embedScript: "https://forms.yandex.ru/_static/embed.js",
@@ -180,13 +169,13 @@ window.WEDDING = {
     date: "10.02.2027",
     city: "Санкт-Петербург",
     photo: {
-      src: "assets/img/couple-final-2000.jpg",
+      src: "assets/img/photo-down-2000.jpg",
       srcset:
-        "assets/img/couple-final-1200.jpg 1200w, assets/img/couple-final-2000.jpg 2000w",
+        "assets/img/photo-down-1200.jpg 1200w, assets/img/photo-down-2000.jpg 2000w",
       webpSrcset:
-        "assets/img/couple-final-1200.webp 1200w, assets/img/couple-final-2000.webp 2000w",
+        "assets/img/photo-down-1200.webp 1200w, assets/img/photo-down-2000.webp 2000w",
       sizes: "100vw",
-      alt: "Евгений и Анна на закате у моря",
+      alt: "Евгений и Анна на берегу моря",
     },
     backToTop: "Наверх",
   },

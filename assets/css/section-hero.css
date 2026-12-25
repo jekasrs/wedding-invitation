@@ -212,7 +212,16 @@
   }
 
   .hero__inner {
-    gap: 20px;
+    justify-content: flex-start;
+    gap: clamp(10px, 2.2vh, 18px);
+  }
+
+  .hero__main {
+    padding-block: 0;
+  }
+
+  .hero__bottom {
+    margin-top: auto;
   }
 
   .hero__names {
@@ -233,9 +242,14 @@
   }
 
   .hero__invite {
+    position: absolute;
+    right: var(--gutter);
+    bottom: clamp(80px, 11vh, 112px);
+    left: var(--gutter);
     max-width: 22rem;
+    margin: 0;
     font-size: 1rem;
-    line-height: 1.65;
+    line-height: 1.6;
   }
 
   .hero__caption {
