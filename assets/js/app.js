@@ -368,11 +368,11 @@
       '<div class="rsvp__success-inner">' +
       '<span class="rsvp__monogram" aria-hidden="true">' + esc(S.couple.monogram) + "</span>" +
       ornament() +
-      '<p class="rsvp__success-title" data-rsvp-success-title tabindex="-1">' +
-      esc(data.success.title) + "</p>" +
-      '<p class="rsvp__success-text">' + esc(data.success.text) + "</p>" +
-      '<button class="rsvp__success-edit" type="button" data-rsvp-edit>' +
-      esc(data.success.editLabel) + "</button>" +
+      '<p class="rsvp__success-note" data-rsvp-success-title tabindex="-1">' +
+      esc(data.success.text) + " " +
+      '<button class="rsvp__success-reload" type="button" data-rsvp-reload ' +
+      'aria-label="Обновить сайт и отправить форму заново">' +
+      esc(data.success.actionLabel) + "</button></p>" +
       "</div>" +
       "</div>" +
       '<div class="rsvp__notice" data-rsvp-notice role="status" hidden>' +
@@ -585,7 +585,7 @@
     var loader = frame.querySelector("[data-rsvp-loader]");
     var success = frame.querySelector("[data-rsvp-success]");
     var successTitle = frame.querySelector("[data-rsvp-success-title]");
-    var edit = frame.querySelector("[data-rsvp-edit]");
+    var reload = frame.querySelector("[data-rsvp-reload]");
     var notice = frame.querySelector("[data-rsvp-notice]");
     if (!iframe || !success) return;
 
@@ -692,32 +692,9 @@
       true
     );
 
-    if (edit) {
-      edit.addEventListener("click", function () {
-        succeeded = false;
-        interacted = false;
-        interactedAt = 0;
-        loads = 0;
-        readyAt = 0;
-        frame.classList.remove("is-submitted");
-        success.classList.remove("is-visible");
-        success.hidden = true;
-        if (loader) {
-          loader.classList.remove("is-hidden");
-          loaderHidden = false;
-        }
-        try {
-          var url = new URL(iframe.getAttribute("src"), window.location.href);
-          url.searchParams.set("_again", String(Date.now()));
-          iframe.src = url.toString();
-        } catch (error) {
-          iframe.src = iframe.getAttribute("src");
-        }
-        try {
-          iframe.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "center" });
-        } catch (error) {
-          iframe.scrollIntoView();
-        }
+    if (reload) {
+      reload.addEventListener("click", function () {
+        window.location.reload();
       });
     }
 
