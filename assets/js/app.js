@@ -340,6 +340,18 @@
     return (
       '<section class="section rsvp" id="rsvp" aria-labelledby="rsvp-title">' +
       '<div class="wrap">' +
+      (data.organizer
+        ? '<div class="rsvp__organizer" data-reveal>' +
+          '<p class="rsvp__organizer-label">' + esc(data.organizer.label) + "</p>" +
+          '<p class="rsvp__organizer-text">' + esc(data.organizer.text) + "</p>" +
+          '<div class="rsvp__organizer-contact">' +
+          '<p class="rsvp__organizer-name">' + esc(data.organizer.name) + "</p>" +
+          '<a class="rsvp__organizer-phone" href="' + esc(data.organizer.phoneHref) + '" ' +
+          'aria-label="Позвонить организатору: ' + esc(data.organizer.phoneDisplay) + '">' +
+          esc(data.organizer.phoneDisplay) + "</a>" +
+          "</div>" +
+          "</div>"
+        : "") +
       '<header class="rsvp__head">' +
       '<h2 class="rsvp__title" id="rsvp-title" data-reveal>' + esc(data.title) + "</h2>" +
       '<p class="rsvp__subtitle" data-reveal>' + esc(data.subtitle) + "</p>" +
@@ -394,6 +406,7 @@
   /* --- Финал ----------------------------------------------------------- */
   function finale() {
     var data = S.finale;
+    var quoteLines = Array.isArray(data.quote) ? data.quote : [data.quote];
     return (
       '<footer class="finale" id="finale" data-theme="dark" aria-labelledby="finale-title">' +
       '<div class="finale__media" aria-hidden="true" data-parallax="0.035">' +
@@ -401,7 +414,11 @@
       "</div>" +
       '<div class="finale__veil" aria-hidden="true"></div>' +
       '<div class="finale__content">' +
-      '<p class="finale__quote" data-reveal>' + esc(data.quote) + "</p>" +
+      '<p class="finale__quote" data-reveal>' +
+      quoteLines.map(function (line) {
+        return '<span class="finale__quote-line">' + esc(line) + "</span>";
+      }).join("") +
+      "</p>" +
       '<p class="finale__names" id="finale-title" data-reveal>' +
       esc(S.couple.groom) + ' <span class="amp" aria-hidden="true">' + esc(S.couple.heroAmpersand) + "</span> " +
       esc(S.couple.bride) +

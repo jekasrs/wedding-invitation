@@ -24,6 +24,65 @@
     );
 }
 
+.rsvp__organizer {
+  width: min(100%, 34rem);
+  margin: 0 auto clamp(40px, 6vw, 64px);
+  padding: clamp(22px, 3vw, 30px) clamp(20px, 4vw, 32px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+.rsvp__organizer-label {
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--indigo);
+  opacity: 0.7;
+}
+
+.rsvp__organizer-text {
+  margin-top: 16px;
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--ink-soft);
+}
+
+.rsvp__organizer-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin-top: 18px;
+  text-align: center;
+}
+
+.rsvp__organizer-name {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  line-height: 1.25;
+  color: var(--indigo-deep);
+}
+
+.rsvp__organizer-phone {
+  display: inline-block;
+  padding-block: 4px 2px;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: var(--indigo);
+  border-bottom: 1px solid var(--line-strong);
+  transition: border-color 0.35s var(--ease), color 0.35s var(--ease);
+}
+
+.rsvp__organizer-phone:hover {
+  color: var(--indigo-deep);
+  border-color: var(--indigo);
+}
+
 .rsvp__head {
   max-width: 700px;
   margin-inline: auto;
@@ -283,7 +342,66 @@
     padding-inline: 0;
   }
 
-  .rsvp__head {
+  .rsvp__organizer {
+  width: min(100%, 34rem);
+  margin: 0 auto clamp(40px, 6vw, 64px);
+  padding: clamp(22px, 3vw, 30px) clamp(20px, 4vw, 32px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+.rsvp__organizer-label {
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--indigo);
+  opacity: 0.7;
+}
+
+.rsvp__organizer-text {
+  margin-top: 16px;
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--ink-soft);
+}
+
+.rsvp__organizer-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin-top: 18px;
+  text-align: center;
+}
+
+.rsvp__organizer-name {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  line-height: 1.25;
+  color: var(--indigo-deep);
+}
+
+.rsvp__organizer-phone {
+  display: inline-block;
+  padding-block: 4px 2px;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: var(--indigo);
+  border-bottom: 1px solid var(--line-strong);
+  transition: border-color 0.35s var(--ease), color 0.35s var(--ease);
+}
+
+.rsvp__organizer-phone:hover {
+  color: var(--indigo-deep);
+  border-color: var(--indigo);
+}
+
+.rsvp__head {
     padding-inline: var(--gutter);
   }
 

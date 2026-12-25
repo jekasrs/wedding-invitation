@@ -57,12 +57,17 @@
 
 .finale__quote {
   max-width: 30rem;
-  font-family: var(--script);
-  font-size: clamp(1.7rem, 3.3vw, 2.7rem);
-  font-weight: 400;
-  line-height: 1.35;
+  font-family: var(--sans);
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
   color: var(--on-dark);
   text-wrap: balance;
+}
+
+.finale__quote-line {
+  display: block;
 }
 
 .finale__names {
@@ -144,8 +149,12 @@
     object-position: 52% 46%;
   }
 
+  .finale__content {
+    padding-bottom: 20px;
+  }
+
   .finale__quote {
-    max-width: 20rem;
+    max-width: 22rem;
   }
 
   .finale__footer {
