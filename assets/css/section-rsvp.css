@@ -1,0 +1,333 @@
+/* ==========================================================================
+   Анкета гостя
+   ========================================================================== */
+
+.rsvp {
+  position: relative;
+  overflow: clip;
+  background:
+    radial-gradient(
+      circle at 12% 18%,
+      color-mix(in srgb, var(--c-mist) 26%, transparent) 0,
+      transparent 30rem
+    ),
+    radial-gradient(
+      circle at 88% 30%,
+      color-mix(in srgb, var(--blush) 26%, transparent) 0,
+      transparent 26rem
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--c-blush) 24%, var(--paper)) 0%,
+      var(--paper) 62%,
+      var(--paper-soft) 100%
+    );
+}
+
+.rsvp__head {
+  max-width: 700px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.rsvp__title {
+  margin-top: 0;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4.4vw, 3.35rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--indigo-deep);
+  text-wrap: balance;
+}
+
+.rsvp__subtitle {
+  max-width: 32rem;
+  margin: clamp(16px, 2.2vw, 22px) auto 0;
+  font-size: 0.98rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+.rsvp__deadline {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(22px, 3vw, 30px);
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--indigo);
+}
+
+.rsvp__frame {
+  position: relative;
+  max-width: 780px;
+  margin: clamp(34px, 5vw, 54px) auto 0;
+  padding: clamp(8px, 1.6vw, 16px);
+  background: var(--paper-soft);
+  border: 1px solid var(--line-strong);
+}
+
+.rsvp__frame::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid var(--line);
+  pointer-events: none;
+}
+
+.rsvp__embed {
+  position: relative;
+  min-height: 660px;
+  background: #fff;
+}
+
+.rsvp__embed iframe {
+  display: block;
+  width: 100%;
+  min-height: 660px;
+}
+
+.rsvp__loader {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  background: var(--paper-soft);
+  transition: opacity 0.6s var(--ease), visibility 0.6s;
+}
+
+.rsvp__loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.rsvp__loader span {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  color: var(--indigo);
+  animation: loader-pulse 2s var(--ease) infinite;
+}
+
+.rsvp__success {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: clamp(28px, 6vw, 64px);
+  text-align: center;
+  background:
+    radial-gradient(
+      circle at 50% 34%,
+      color-mix(in srgb, var(--c-blush) 30%, transparent) 0,
+      transparent 46%
+    ),
+    var(--paper-soft);
+}
+
+.rsvp__success[hidden] {
+  display: none;
+}
+
+.rsvp__frame.is-submitted {
+  min-height: 520px;
+}
+
+.rsvp__frame.is-submitted .rsvp__embed {
+  display: none;
+}
+
+.rsvp__notice {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  padding: clamp(28px, 6vw, 64px);
+  text-align: center;
+  background:
+    radial-gradient(
+      circle at 50% 34%,
+      color-mix(in srgb, var(--c-blush) 26%, transparent) 0,
+      transparent 46%
+    ),
+    var(--paper-soft);
+}
+
+.rsvp__notice[hidden] {
+  display: none;
+}
+
+.rsvp__notice-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 27rem;
+}
+
+.rsvp__notice-title {
+  margin-top: 22px;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--indigo-deep);
+}
+
+.rsvp__notice-text {
+  margin-top: 10px;
+  font-size: 0.86rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+.rsvp__success.is-visible {
+  animation: success-in 0.9s var(--ease-out) both;
+}
+
+@keyframes success-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rsvp__success-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 28rem;
+}
+
+.rsvp__monogram {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  letter-spacing: 0.06em;
+  color: var(--indigo);
+}
+
+.rsvp__success .ornament {
+  margin-top: 26px;
+}
+
+.rsvp__success-title {
+  margin-top: 22px;
+  font-family: var(--script);
+  font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--indigo);
+}
+
+.rsvp__success-text {
+  margin-top: 8px;
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  line-height: 1.5;
+  color: var(--indigo-deep);
+}
+
+.rsvp__success-edit {
+  margin-top: 28px;
+  padding-bottom: 3px;
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--line-strong);
+  transition: color 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+
+.rsvp__success-edit:hover {
+  color: var(--indigo);
+  border-color: var(--indigo);
+}
+
+.rsvp__fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(22px, 3vw, 30px);
+  text-align: center;
+}
+
+.rsvp__fallback-note {
+  max-width: 34rem;
+  font-size: clamp(0.98rem, 0.94rem + 0.2vw, 1.08rem);
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.rsvp__fallback-link {
+  color: var(--indigo);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.3s var(--ease);
+}
+
+.rsvp__fallback-link:hover {
+  color: var(--indigo-deep);
+}
+
+@media (max-width: 640px) {
+  .rsvp {
+    padding-inline: 0;
+  }
+
+  .rsvp__head {
+    padding-inline: var(--gutter);
+  }
+
+  .rsvp__frame {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    border-right: 0;
+    border-left: 0;
+  }
+
+  .rsvp__frame::before {
+    display: none;
+  }
+
+  .rsvp__embed,
+  .rsvp__embed iframe {
+    min-height: 560px;
+  }
+
+  .rsvp__fallback {
+    padding-inline: var(--gutter);
+  }
+
+  .rsvp__success,
+  .rsvp__notice {
+    padding: 28px var(--gutter);
+  }
+
+  .rsvp__monogram {
+    width: 64px;
+    height: 64px;
+    font-size: 0.92rem;
+  }
+}

@@ -1,0 +1,122 @@
+/* ==========================================================================
+   DRESS CODE — палитра
+   ========================================================================== */
+
+.dress {
+  overflow: clip;
+  background: linear-gradient(
+    180deg,
+    var(--paper) 0%,
+    color-mix(in srgb, var(--c-butter) 36%, var(--paper)) 28%,
+    color-mix(in srgb, var(--c-butter) 28%, var(--paper)) 78%,
+    var(--paper) 100%
+  );
+}
+
+.dress__head {
+  max-width: 44rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.dress__subtitle {
+  max-width: 34rem;
+  margin: clamp(18px, 2.5vw, 26px) auto 0;
+  font-size: clamp(0.98rem, 0.94rem + 0.2vw, 1.08rem);
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+.dress__title {
+  margin-top: clamp(14px, 2vw, 22px);
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--indigo-deep);
+}
+
+/* --- Палитра --------------------------------------------------------------- */
+.palette {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 2.2vw, 28px);
+  width: min(100%, 880px);
+  margin: clamp(36px, 5.5vw, 60px) auto 0;
+}
+
+.palette__item {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-align: left;
+}
+
+.palette__color {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  background: var(--swatch);
+  border: 1px solid color-mix(in srgb, var(--indigo) 13%, transparent);
+  transition: transform 0.6s var(--ease);
+}
+
+.palette__item:hover .palette__color,
+.palette__item:focus-visible .palette__color {
+  transform: translateY(-5px);
+}
+
+.palette__copy {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 16px;
+  height: 16px;
+  color: var(--swatch-ink, var(--indigo));
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+}
+
+.palette__item:hover .palette__copy,
+.palette__item:focus-visible .palette__copy {
+  opacity: 0.6;
+}
+
+.palette__name {
+  margin-top: 13px;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.palette__hex {
+  margin-top: 3px;
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--indigo);
+}
+
+@media (max-width: 640px) {
+  .palette {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .palette__name {
+    font-size: 0.74rem;
+  }
+
+  .palette__hex {
+    font-size: 0.58rem;
+  }
+
+  .palette__color {
+    aspect-ratio: 1 / 1.15;
+  }
+
+}

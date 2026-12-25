@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#F7F1E7"/>
+  <rect x="4.5" y="4.5" width="55" height="55" fill="none" stroke="#4A4E69" stroke-opacity=".28"/>
+  <text x="32" y="41.5" text-anchor="middle" font-family="Prata, Georgia, 'Times New Roman', serif" font-size="25" letter-spacing="1" fill="#3A3C53">Е &amp; А</text>
+</svg>
