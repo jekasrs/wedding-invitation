@@ -25,7 +25,6 @@
   var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>';
   var ARROW_UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
   var ARROW_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
-  var COPY_ICON = '<svg class="palette__copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="11" height="11" rx="1.4"/><path d="M15.5 8.5v-3A1.5 1.5 0 0 0 14 4H5.5A1.5 1.5 0 0 0 4 5.5V14a1.5 1.5 0 0 0 1.5 1.5h3"/></svg>';
 
   var ICONS = {
     rings:
@@ -286,29 +285,34 @@
   }
 
   /* --- Dress code ------------------------------------------------------ */
-  function relativeLuminance(hex) {
-    var value = hex.replace("#", "");
-    if (value.length === 3) {
-      value = value.split("").map(function (c) { return c + c; }).join("");
-    }
-    var rgb = [0, 2, 4].map(function (offset) {
-      var channel = parseInt(value.slice(offset, offset + 2), 16) / 255;
-      return channel <= 0.03928 ? channel / 12.92 : Math.pow((channel + 0.055) / 1.055, 2.4);
-    });
-    return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
-  }
-
   function swatch(item) {
-    var ink = relativeLuminance(item.hex) > 0.5 ? "#2E3042" : "#F7F1E7";
     return (
-      '<li><button class="palette__item" type="button" data-copy="' + esc(item.hex) + '" ' +
-      'aria-label="Скопировать HEX-код ' + esc(item.name) + ': ' + esc(item.hex) + '" ' +
-      'style="--swatch:' + esc(item.hex) + ';--swatch-ink:' + ink + '">' +
-      '<span class="palette__color" aria-hidden="true">' + COPY_ICON + "</span>" +
+      '<li class="palette__item">' +
+      '<span class="palette__color" aria-hidden="true" style="background:' + esc(item.hex) + '"></span>' +
       '<span class="palette__name">' + esc(item.name) + "</span>" +
       '<span class="palette__hex">' + esc(item.hex) + "</span>" +
-      "</button></li>"
+      "</li>"
     );
+  }
+
+  function paletteGroups(data) {
+    var groups = data.groups || (data.palette ? [{ palette: data.palette }] : []);
+    return groups
+      .map(function (group) {
+        return (
+          '<div class="palette-group">' +
+          (group.label
+            ? '<p class="palette-group__label">' + esc(group.label) + "</p>"
+            : "") +
+          '<ul class="palette" aria-label="' +
+          esc(group.label || "Палитра праздника") +
+          '">' +
+          group.palette.map(swatch).join("") +
+          "</ul>" +
+          "</div>"
+        );
+      })
+      .join("");
   }
 
   function dressCode() {
@@ -321,10 +325,7 @@
       '<h2 class="dress__title" id="dress-title" data-reveal>' + esc(data.title) + "</h2>" +
       '<p class="dress__subtitle" data-reveal>' + esc(data.subtitle) + "</p>" +
       "</header>" +
-      '<ul class="palette" aria-label="Палитра праздника" data-palette>' +
-      data.palette.map(swatch).join("") +
-      "</ul>" +
-      '<p class="visually-hidden" role="status" aria-live="polite" data-palette-hint></p>' +
+      '<div class="dress__groups">' + paletteGroups(data) + "</div>" +
       (data.note
         ? '<p class="dress__note" data-reveal>' + esc(data.note) + "</p>"
         : "") +
@@ -449,8 +450,13 @@
   var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function applyPalette() {
-    S.dressCode.palette.forEach(function (item) {
-      document.documentElement.style.setProperty("--c-" + item.key, item.hex);
+    var dress = S.dressCode;
+    var groups = dress.groups || (dress.palette ? [{ palette: dress.palette }] : []);
+    groups.forEach(function (group) {
+      (group.palette || []).forEach(function (item) {
+        if (!item.key) return;
+        document.documentElement.style.setProperty("--c-" + item.key, item.hex);
+      });
     });
     if (S.theme && S.theme.paper) {
       document.documentElement.style.setProperty("--c-antique", S.theme.paper);
@@ -568,59 +574,6 @@
 
   function markReady() {
     document.documentElement.classList.add("is-ready");
-  }
-
-  /* --- Копирование оттенков ------------------------------------------------ */
-  function legacyCopy(value) {
-    try {
-      var area = document.createElement("textarea");
-      area.value = value;
-      area.setAttribute("readonly", "");
-      area.style.position = "fixed";
-      area.style.top = "-1000px";
-      area.style.opacity = "0";
-      document.body.appendChild(area);
-      area.select();
-      var copied = document.execCommand("copy");
-      document.body.removeChild(area);
-      return copied;
-    } catch (error) {
-      return false;
-    }
-  }
-
-  function copyText(value) {
-    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
-      return navigator.clipboard.writeText(value).then(
-        function () { return true; },
-        function () { return legacyCopy(value); }
-      );
-    }
-    return Promise.resolve(legacyCopy(value));
-  }
-
-  function initPaletteCopy() {
-    var hint = document.querySelector("[data-palette-hint]");
-    var defaultHint = hint ? hint.textContent : "";
-    var timer = 0;
-
-    Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (button) {
-      button.addEventListener("click", function () {
-        var value = button.getAttribute("data-copy");
-        copyText(value).then(function (copied) {
-          if (!hint) return;
-          hint.textContent = copied
-            ? "HEX " + value + " скопирован"
-            : "HEX " + value + " — скопируйте вручную";
-          hint.style.opacity = "1";
-          window.clearTimeout(timer);
-          timer = window.setTimeout(function () {
-            hint.textContent = defaultHint;
-            hint.style.opacity = "";
-          }, 2400);
-        });
-      });
-    });
   }
 
   /* --- Анкета -------------------------------------------------------------- */
@@ -816,7 +769,6 @@
     root.innerHTML = renderApp();
 
     initReveal();
-    initPaletteCopy();
     initRsvp();
     initScrollEffects();
     whenFontsReady();

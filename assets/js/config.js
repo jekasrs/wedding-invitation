@@ -130,11 +130,23 @@ window.WEDDING = {
     title: "Dress code",
     subtitle:
       "Будем благодарны, если вы поддержите атмосферу и цветовую концепцию нашего праздника",
-    palette: [
-      { key: "indigo", name: "Vintage Indigo", hex: "#4A4E69" },
-      { key: "butter", name: "Buttercream", hex: "#F2E0C2" },
-      { key: "blush", name: "Blush Pink", hex: "#EFD2CD" },
-      { key: "mist", name: "Angel Falls", hex: "#B3C6D1" },
+    groups: [
+      {
+        label: "Для неё",
+        palette: [
+          { key: "indigo", name: "Vintage Indigo", hex: "#4A4E69" },
+          { key: "butter", name: "Buttercream", hex: "#F2E0C2" },
+          { key: "blush", name: "Blush Pink", hex: "#EFD2CD" },
+          { key: "mist", name: "Angel Falls", hex: "#B3C6D1" },
+        ],
+      },
+      {
+        label: "Для него",
+        palette: [
+          { key: "noir", name: "Black", hex: "#1C1C1E" },
+          { key: "sapphire", name: "Vintage Indigo", hex: "#4A4E69" },
+        ],
+      },
     ],
     note: "Торжественный формат: просим воздержаться от джинсов и спортивной обуви",
   },
@@ -145,13 +157,13 @@ window.WEDDING = {
     formTitle: "Анкета гостя — подтверждение присутствия",
     organizer: {
       label: "Организатор",
-      text: "Дорогие друзья, если вы захотите подготовить для нас сюрприз или у вас будут вопросы, касающиеся мероприятия, можете обращаться к нашему организатору.",
+      text: "Дорогие друзья, если вы захотите подготовить для нас сюрприз или у вас будут вопросы, касающиеся мероприятия, можете обращаться к нашему организатору",
       name: "Юлия",
       phoneDisplay: "+7 981 788-42-28",
       phoneHref: "tel:+79817884228",
     },
     title: "Пожалуйста, подтвердите своё присутствие",
-    subtitle: "Нам важно знать, сможете ли вы разделить с нами этот день.",
+    subtitle: "Нам важно знать, сможете ли вы разделить с нами этот день",
     form: {
       // Яндекс Форма: код встраивания из задания
       embedScript: "https://forms.yandex.ru/_static/embed.js",
@@ -165,7 +177,7 @@ window.WEDDING = {
       "Если анкета не отображается, откройте её по нажатию на ссылку",
     unavailable: {
       title: "Анкета не загрузилась",
-      text: "Откройте её по нажатию на ссылку — форма откроется в новой вкладке.",
+      text: "Откройте её по нажатию на ссылку — форма откроется в новой вкладке",
     },
     success: {
       title: "Спасибо за ваш ответ!",
