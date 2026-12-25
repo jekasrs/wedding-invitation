@@ -145,6 +145,15 @@ window.WEDDING = {
         palette: [
           { key: "noir", name: "Black", hex: "#1C1C1E" },
           { key: "sapphire", name: "Vintage Indigo", hex: "#4A4E69" },
+          // Плитка-картинка вместо образца цвета: plus ставит знак «+»
+          // перед ней, hex не нужен.
+          {
+            image: "assets/img/shirt.png",
+            webp: "assets/img/shirt.webp",
+            name: "White Shirt",
+            alt: "Белая рубашка — образец dress code",
+            plus: true,
+          },
         ],
       },
     ],

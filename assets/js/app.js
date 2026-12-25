@@ -286,6 +286,19 @@
 
   /* --- Dress code ------------------------------------------------------ */
   function swatch(item) {
+    if (item.image) {
+      return (
+        '<li class="palette__item palette__item--image">' +
+        picture(
+          { src: item.image, webp: item.webp, alt: item.alt },
+          { sizes: "100px" }
+        ) +
+        (item.name
+          ? '<span class="palette__name">' + esc(item.name) + "</span>"
+          : "") +
+        "</li>"
+      );
+    }
     return (
       '<li class="palette__item">' +
       '<span class="palette__color" aria-hidden="true" style="background:' + esc(item.hex) + '"></span>' +
@@ -307,7 +320,15 @@
           '<ul class="palette" aria-label="' +
           esc(group.label || "Палитра праздника") +
           '">' +
-          group.palette.map(swatch).join("") +
+          group.palette
+            .map(function (item) {
+              return (
+                (item.plus
+                  ? '<li class="palette__plus" role="presentation" aria-hidden="true">+</li>'
+                  : "") + swatch(item)
+              );
+            })
+            .join("") +
           "</ul>" +
           "</div>"
         );
@@ -454,7 +475,7 @@
     var groups = dress.groups || (dress.palette ? [{ palette: dress.palette }] : []);
     groups.forEach(function (group) {
       (group.palette || []).forEach(function (item) {
-        if (!item.key) return;
+        if (!item.key || !item.hex) return;
         document.documentElement.style.setProperty("--c-" + item.key, item.hex);
       });
     });

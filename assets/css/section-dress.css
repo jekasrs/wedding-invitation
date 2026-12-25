@@ -65,6 +65,7 @@
 }
 
 .palette {
+  --swatch-w: clamp(58px, 13.5vw, 100px);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -74,8 +75,38 @@
 .palette__item {
   display: flex;
   flex-direction: column;
-  width: clamp(58px, 13.5vw, 100px);
+  width: var(--swatch-w);
   text-align: left;
+}
+
+/* Знак «+» перед плиткой-картинкой: по высоте как образец цвета */
+.palette__plus {
+  display: grid;
+  place-items: center;
+  align-self: flex-start;
+  height: calc(var(--swatch-w) * 4 / 3);
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 3.8vw, 1.95rem);
+  line-height: 1;
+  color: var(--indigo);
+}
+
+/* Плитка-картинка dress code занимает место образца цвета */
+.palette__item--image picture {
+  display: block;
+}
+
+.palette__item--image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 9px rgba(74, 78, 105, 0.14));
+  transition: transform 0.6s var(--ease);
+}
+
+.palette__item--image:hover img {
+  transform: translateY(-4px);
 }
 
 .palette__color {
@@ -124,11 +155,8 @@
   }
 
   .palette {
+    --swatch-w: clamp(56px, 17vw, 76px);
     gap: 10px;
-  }
-
-  .palette__item {
-    width: clamp(56px, 17vw, 76px);
   }
 
   .palette__name {
